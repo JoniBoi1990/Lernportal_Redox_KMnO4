@@ -5,10 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Virtuelles Praktikum: Redoxreaktionen mit Kaliumpermanganat – Chemie KS LF</title>
   <meta name="description" content="Interaktives Selbststudium zur Versuchsreihe Redoxreaktionen mit Kaliumpermanganat (Kursstufe Leistungsfach, Schule Birklehof).">
+    <meta name="color-scheme" content="light dark">
+  <script>
+    (() => {
+      try {
+        const p = new URLSearchParams(location.search).get('theme');
+        if (p === 'dark' || p === 'light') {
+          document.documentElement.dataset.theme = p;
+          return;
+        }
+        const saved = localStorage.getItem('birklehof_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </symbol>
+    </defs>
+  </svg>
   <header class="site-header">
     <div class="header-inner">
       <img src="assets/mint_logo.png" alt="MINT-Logo" class="logo-mint" width="120" height="30">
@@ -17,7 +44,7 @@
         <h1>Virtuelles Praktikum: Redoxreaktionen mit Kaliumpermanganat</h1>
         <p class="subtitle">Wiederholung &amp; Vertiefung: Donator-Akzeptor-Prinzip, Oxidationszahlen &amp; Milieuabhängigkeit</p>
       </div>
-      <img src="assets/birklehof_logo.png" alt="Wappen der Schule Birklehof" class="logo-crest" width="44" height="60">
+      <span class="brand-school-wrap"><img src="assets/birklehof_logo.png" alt="Wappen der Schule Birklehof" class="logo-crest" width="44" height="60"></span>
     </div>
     <nav class="site-nav" aria-label="Abschnitte">
       <a href="#start">Start</a>
@@ -28,6 +55,7 @@
       <div class="progress" aria-live="polite">
         <span id="progress-text">0 / 0 richtig</span>
         <progress id="progress-bar" max="1" value="0"></progress>
+        <button type="button" id="theme-toggle" class="btn btn-ghost btn-sm btn-icon" aria-label="Farbschema wechseln" title="Farbschema wechseln"><svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg></button>
         <button type="button" id="reset-all" class="btn btn-ghost">Alles zurücksetzen</button>
       </div>
     </nav>
@@ -45,7 +73,7 @@
 
       <div class="callout callout-warn">
         <h3>Sicherheit (im Präsenzpraktikum)</h3>
-        <p>Kaliumpermanganat (KMnO<sub>4</sub>) ist ein starkes Oxidationsmittel und hinterlässt braune Flecken auf Haut und Kleidung. Natronlauge, Kaliplätzchen (KOH) und Schwefelsäure wirken ätzend. Propanole (Propan-1-ol, Propan-2-ol) und Heptan sind leicht entzündbar. <strong>Schutzbrille tragen!</strong> Manganhaltige Abfälle werden im Behälter für anorganische Schwermetallsalze, Heptan im Behälter für halogenfreie organische Lösemittel entsorgt.</p>
+        <p>Kaliumpermanganat (KMnO<sub>4</sub>) ist ein starkes Oxidationsmittel und hinterlässt braune Flecken auf Haut und Kleidung. Natronlauge, Kaliplätzchen (KOH) und Schwefelsäure wirken ätzend. Propanole (Propan-1-ol, Propan-2-ol) und Heptan sind leicht entzündbar. <strong>Schutzbrille tragen.</strong> Manganhaltige Abfälle werden im Behälter für anorganische Schwermetallsalze, Heptan im Behälter für halogenfreie organische Lösemittel entsorgt.</p>
         <p><strong>Die Versuche bitte nicht zu Hause nachmachen</strong> – dieses Portal ersetzt die Durchführung im Labor.</p>
       </div>
 

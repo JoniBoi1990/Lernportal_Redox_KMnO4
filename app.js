@@ -903,11 +903,11 @@ function showFeedback(sel, cell) {
   sel.setAttribute('aria-invalid', ok ? 'false' : 'true');
   if (!sel.value) { fb.innerHTML = ''; return; }
   if (ok) {
-    fb.innerHTML = `✓ Richtig. ${cell.explain}`;
+    fb.innerHTML = `Richtig. ${cell.explain}`;
   } else {
     const tries = store.data.tries[sel.id] || 0;
     const solutionText = ceU(OPT[cell.options].find(([v]) => v === cell.correct)[1]);
-    fb.innerHTML = `✗ Noch nicht richtig. Tipp: ${cell.hint}` +
+    fb.innerHTML = `Noch nicht richtig. Tipp: ${cell.hint}` +
       (tries >= 2 ? `<span class="reveal"><strong>Lösung:</strong> ${solutionText}. ${cell.explain}</span>` : '');
   }
 }
@@ -969,7 +969,39 @@ function renderTasks() {
 /* ------------------------------------------------------------------ *
  * Start
  * ------------------------------------------------------------------ */
-function init() {
+
+  function initThemeToggle() {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    const isDark = () => {
+      const rootEl = document.documentElement;
+      const t = rootEl && rootEl.dataset ? rootEl.dataset.theme : '';
+      if (t === 'dark') return true;
+      if (t === 'light') return false;
+      return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    };
+    const syncIcon = () => {
+      const use = btn.querySelector ? btn.querySelector('use') : null;
+      const dark = isDark();
+      if (use && use.setAttribute) use.setAttribute('href', dark ? '#icon-sun' : '#icon-moon');
+      if (btn.setAttribute) {
+        btn.setAttribute('aria-label', dark ? 'Helles Farbschema aktivieren' : 'Dunkles Farbschema aktivieren');
+        btn.setAttribute('title', dark ? 'Helles Farbschema' : 'Dunkles Farbschema');
+      }
+    };
+    syncIcon();
+    btn.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      if (document.documentElement && document.documentElement.dataset) {
+        document.documentElement.dataset.theme = next;
+      }
+      try { localStorage.setItem('birklehof_theme', next); } catch (e) {}
+      syncIcon();
+    });
+  }
+
+  function init() {
+    initThemeToggle();
   renderUnits();
   renderTables();
   renderTasks();
